@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "changed": 1,
+    "new_executables": 1,
+    "large_files": 1,
+    "broken_links": 1,
+    "changed_symlinks": 0
+  },
+  "details": {
+    "added": [
+      "demo.sh"
+    ],
+    "removed": [],
+    "changed": [
+      "README.md"
+    ],
+    "new_executables": [
+      "demo.sh"
+    ],
+    "large_files": [
+      "demo.sh"
+    ],
+    "broken_links": [
+      {
+        "source": "README.md",
+        "target": "demo.txt"
+      }
+    ],
+    "changed_symlinks": []
+  }
+}

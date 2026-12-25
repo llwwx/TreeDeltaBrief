@@ -1,0 +1,31 @@
+{
+  "before": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "size": 10,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "after": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "size": 20,
+      "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "demo.sh",
+      "mode": "100755",
+      "size": 101,
+      "sha": "cccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "links": [
+    {
+      "source": "README.md",
+      "target": "demo.txt"
+    }
+  ],
+  "max_bytes": 100
+}

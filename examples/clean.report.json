@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "changed": 1,
+    "new_executables": 0,
+    "large_files": 0,
+    "broken_links": 0,
+    "changed_symlinks": 0
+  },
+  "details": {
+    "added": [
+      "demo.txt"
+    ],
+    "removed": [],
+    "changed": [
+      "README.md"
+    ],
+    "new_executables": [],
+    "large_files": [],
+    "broken_links": [],
+    "changed_symlinks": []
+  }
+}
