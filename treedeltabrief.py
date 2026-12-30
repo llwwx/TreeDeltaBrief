@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Review release file-inventory changes before pushing."""
 
 from __future__ import annotations
 
@@ -44,6 +44,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -81,6 +88,22 @@ def export_git_tree(repository, rev):
     return out
 
 
+def _move_candidates(before, after, removed, added):
+    """Match a regular blob only when both inventories identify it unambiguously."""
+    from collections import Counter
+
+    old_counts = Counter(before.values())
+    new_counts = Counter(after.values())
+    destination = {after[path]: path for path in added}
+    return {
+        path: destination[before[path]]
+        for path in removed
+        if before[path][0] != "120000"
+        and before[path] in destination
+        and old_counts[before[path]] == new_counts[before[path]] == 1
+    }
+
+
 def analyze(data, base_dir):
     import re
 
@@ -103,6 +126,9 @@ def analyze(data, base_dir):
             out[p] = (mode, size, sha)
         return out
 
+    detect = data.get("detect_moves", False)
+    if not isinstance(detect, bool):
+        raise ValueError("detect_moves must be a boolean")
     a = parse("before")
     b = parse("after")
     cap = integer(data["max_bytes"], 1, 10**12)
@@ -123,7 +149,7 @@ def analyze(data, base_dir):
             raise ValueError("invalid link")
         if s not in b or target not in b:
             broken.append({"source": s, "target": target})
-    return report(
+    result = report(
         not (executable or large or broken or new_symlinks),
         {
             "added": len(added),
@@ -144,6 +170,18 @@ def analyze(data, base_dir):
             "changed_symlinks": new_symlinks,
         },
     )
+    if detect:
+        moves = _move_candidates(a, b, removed, added)
+        result["summary"]["possible_moves"] = len(moves)
+        result["details"]["possible_moves"] = [{"from": p, "to": q} for p, q in moves.items()]
+        suggestions = []
+        for link in broken:
+            source = moves.get(link["source"], link["source"])
+            target = moves.get(link["target"], link["target"])
+            if source in b and target in b:
+                suggestions.append({"original": link, "source": source, "target": target})
+        result["details"]["link_suggestions"] = suggestions
+    return result
 
 
 def main(argv=None):
@@ -157,12 +195,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

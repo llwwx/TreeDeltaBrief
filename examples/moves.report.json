@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "added": 1,
+    "removed": 1,
+    "changed": 0,
+    "new_executables": 0,
+    "large_files": 0,
+    "broken_links": 1,
+    "changed_symlinks": 0,
+    "possible_moves": 1
+  },
+  "details": {
+    "added": [
+      "docs/demo.txt"
+    ],
+    "removed": [
+      "demo.txt"
+    ],
+    "changed": [],
+    "new_executables": [],
+    "large_files": [],
+    "broken_links": [
+      {
+        "source": "README.md",
+        "target": "demo.txt"
+      }
+    ],
+    "changed_symlinks": [],
+    "possible_moves": [
+      {
+        "from": "demo.txt",
+        "to": "docs/demo.txt"
+      }
+    ],
+    "link_suggestions": [
+      {
+        "original": {
+          "source": "README.md",
+          "target": "demo.txt"
+        },
+        "source": "README.md",
+        "target": "docs/demo.txt"
+      }
+    ]
+  }
+}

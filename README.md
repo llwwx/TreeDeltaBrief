@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="TreeDeltaBrief · Review release file-inventory changes before pushing." width="100%">
 
-**Review release file-inventory changes before pushing.**
+**Recover likely link targets after a file moves in a release tree.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,39 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+The README points to `demo.txt`, now missing. The same unique blob appears at `docs/demo.txt`. The report suggests a repair while keeping the broken link visible.
+
+```bash
+python treedeltabrief.py examples/moves.json --json
+```
+
+[Input](examples/moves.json) → [Full report](examples/moves.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{
+  "added": 1,
+  "removed": 1,
+  "changed": 0,
+  "new_executables": 0,
+  "large_files": 0,
+  "broken_links": 1,
+  "changed_symlinks": 0,
+  "possible_moves": 1
+}
+```
+
+## How to evaluate a possible move
+
+Set `detect_moves: true` to match a removed regular file to an added one with identical Git object ID, size and mode. The signature must occur exactly once in each complete inventory. Duplicate copies, mode changes, edits and symlinks produce no match. A candidate does not change the added or removed counts.
+
+`details.link_suggestions` includes a broken link only when both proposed endpoints exist in the new tree. Paths are repository-relative. Confirm the destination in context, update the actual source and rerun the link export. The tool never edits files or establishes rename history.
+
+Open the [interactive demo](demo/index.html) locally and select **Moves** to edit and rerun this case.
 
 ## Why TreeDeltaBrief?
 
@@ -129,7 +162,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Inventory-only check. Does not interpret arbitrary Markdown or track renames; link targets already resolved relative to root, symlink content not followed.
+Inventory-only check. Supply resolved links relative to the repository root. The tool does not parse arbitrary Markdown, follow symlinks or prove Git history.
 
 ## Export real Git inventories locally
 
@@ -138,11 +171,11 @@ from pathlib import Path
 from treedeltabrief import export_git_tree, analyze
 
 repo = Path(".")
-before = export_git_tree(repo, "v0.1.0")
+before = export_git_tree(repo, "HEAD^")
 after = export_git_tree(repo, "HEAD")
 print(analyze({"before": before, "after": after, "links": [], "max_bytes": 10_000_000}, repo))
 ```
-Requires Git installed and both refs present locally. No checkout, push, or network access. UTF-8 Git paths and blob entries are supported; submodules are intentionally rejected.
+Use a local Git repository with at least two commits so HEAD and its first parent are available. No checkout, push, or network access. UTF-8 Git paths and blob entries are supported; submodules are intentionally rejected.
 
 ## Reference
 

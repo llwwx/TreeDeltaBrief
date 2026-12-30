@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="TreeDeltaBrief · 从实际 Git 树导出清单，定位新增可执行文件、大文件、链接和文件变化" width="100%">
 
-**从实际 Git 树导出清单，定位新增可执行文件、大文件、链接和文件变化**
+**发布目录调整后，找回可能的新链接目标。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,39 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+README 指向的 `demo.txt` 已经消失。同一份唯一内容出现在 `docs/demo.txt`，报告给出新位置建议，同时保留断链提示。
+
+```bash
+python treedeltabrief.py examples/moves.json --json
+```
+
+[输入](examples/moves.json) → [完整报告](examples/moves.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{
+  "added": 1,
+  "removed": 1,
+  "changed": 0,
+  "new_executables": 0,
+  "large_files": 0,
+  "broken_links": 1,
+  "changed_symlinks": 0,
+  "possible_moves": 1
+}
+```
+
+## 怎样判断候选移动
+
+设置 `detect_moves: true` 后，仅当已删除的普通文件与新增文件的 Git 对象 ID、大小和模式一致，且这一组合在前后完整清单中各出现一次时，才列为候选。重复副本、模式改变、内容修改和符号链接不匹配。候选移动不改变新增和删除计数。
+
+只有建议的源文件及目标文件都存在于新版目录中时，断链才会出现在 `details.link_suggestions`。路径均相对于仓库根目录。核对目标后需修改实际源文件并重新导出链接。工具不改写文件，也无法据此确认历史上的重命名操作。
+
+在本地打开[交互示例](demo/index.html)，选择 **Moves** 即可修改输入并重算。
 
 ## 为什么用 TreeDeltaBrief
 
@@ -129,18 +162,18 @@ treedeltabrief [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-输入需事先解析链接，工具不追踪重命名。
+链接需事先按仓库根目录解析。工具不读取符号链接内容，候选移动不能证明实际 Git 历史。
 
 ## 扩展示例
 
-在本地 Git 仓库中导出清单，再进行比较。
+在至少有两次提交的本地 Git 仓库中导出当前提交与其第一父提交的清单，再进行比较。
 
 ```python
 from pathlib import Path
 from treedeltabrief import export_git_tree, analyze
 
 repo = Path(".")
-before = export_git_tree(repo, "v0.1.0")
+before = export_git_tree(repo, "HEAD^")
 after = export_git_tree(repo, "HEAD")
 print(analyze({"before": before, "after": after, "links": [], "max_bytes": 10_000_000}, repo))
 ```
