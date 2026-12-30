@@ -75,7 +75,7 @@ treedeltabrief examples/flagged.json
 
 ## 工作原理
 
-before 和 after 记录 path、Git mode、size 和 sha。links 使用相对仓库根目录的 source 与 target。依据正数 max_bytes 检查体积并比较文件模式。
+比较两份文件清单，区分新增、删除与修改。检查新增可执行权限、超出大小限制的新增或修改文件，以及目标缺失的本地链接。
 
 ## 集成示例
 
@@ -121,7 +121,7 @@ treedeltabrief examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`before` 和 `after` 的每项包含 `path`、`mode`（`100644`、`100755` 或 `120000`）、字节数 `size` 和 40 或 64 位小写十六进制 `sha`。`links` 中的 `source`、`target` 要相对于仓库根目录。`max_bytes` 必须为正整数。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -162,11 +162,11 @@ treedeltabrief [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-链接需事先按仓库根目录解析。工具不读取符号链接内容，候选移动不能证明实际 Git 历史。
+工具只比较清单。请先解析链接并转换为相对于仓库根目录的路径。它不解析任意 Markdown，不跟随符号链接，候选移动也无法证明实际 Git 历史。
 
-## 扩展示例
+## 从本地 Git 仓库导出文件清单
 
-在至少有两次提交的本地 Git 仓库中导出当前提交与其第一父提交的清单，再进行比较。
+在至少有两次提交的本地 Git 仓库中，分别导出当前提交与其第一父提交的清单。该操作无需切换检出版本、推送或访问网络。导出器支持 UTF-8 路径和 Git 文件对象（blob），遇到子模块会拒绝导出。
 
 ```python
 from pathlib import Path
@@ -177,6 +177,10 @@ before = export_git_tree(repo, "HEAD^")
 after = export_git_tree(repo, "HEAD")
 print(analyze({"before": before, "after": after, "links": [], "max_bytes": 10_000_000}, repo))
 ```
+
+## 参考命令
+
+本地清单导出器调用 [git ls-tree](https://git-scm.com/docs/git-ls-tree.html) 读取提交中的文件条目。TreeDeltaBrief 补充发布前的检查提示，具体内容差异仍可用 `git diff` 查看。
 
 ## 开发验证
 
