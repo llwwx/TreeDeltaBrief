@@ -1,28 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>TreeDeltaBrief · Review release file-inventory changes before pushing.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ff9cae" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ff9cae" text-anchor="start">GIT</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">TreeDeltaBrief</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Review release file-inventory changes before</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">pushing.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ff9cae"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">new_executables</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">TreeDeltaBrief</title>
+<desc id="desc">The file moved. Its link did not.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#f8f2e8" stroke="none" stroke-width="1" />
+<path d="M854 83 H915 Q942 83 942 110 V225 Q942 256 972 256 H1040 M942 170 H1041" fill="none" stroke="#26382b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(773 77) rotate(0) scale(1)">
+<path d="M-67 36 V-45 Q-67 -53 -59 -53 H-20 L-3 -38 H61 Q68 -38 68 -31 V36Z" fill="#1a5a42" stroke="#26382b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-67 36 L-81 -22 H56 L68 36Z" fill="#176247" stroke="#26382b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-48.00 -4.00 L-8.00 -4.00" fill="none" stroke="#f8f2e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(1071 168) rotate(0) scale(1)">
+<path d="M-67 36 V-45 Q-67 -53 -59 -53 H-20 L-3 -38 H61 Q68 -38 68 -31 V36Z" fill="#b69139" stroke="#26382b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-67 36 L-81 -22 H56 L68 36Z" fill="#d5a43c" stroke="#26382b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-48.00 -4.00 L-8.00 -4.00" fill="none" stroke="#f8f2e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(1071 260) rotate(0) scale(1)">
+<path d="M-67 36 V-45 Q-67 -53 -59 -53 H-20 L-3 -38 H61 Q68 -38 68 -31 V36Z" fill="#8f4028" stroke="#26382b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-67 36 L-81 -22 H56 L68 36Z" fill="#a64227" stroke="#26382b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-48.00 -4.00 L-8.00 -4.00" fill="none" stroke="#f8f2e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="942.00" cy="170.00" r="8.00" fill="#f8f2e8" stroke="#26382b" stroke-width="4" />
+<circle cx="942.00" cy="110.00" r="8.00" fill="#f8f2e8" stroke="#26382b" stroke-width="4" />
+<text x="52.0" y="64.0" fill="#176247" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >SOURCE CONTROL  /  FILE TREES</text>
+<text x="47.0" y="170.0" fill="#26382b" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="80.49" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >TreeDeltaBrief</text>
+<text x="47.0" y="229.0" fill="#26382b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="34.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >The file moved. Its link did not.</text>
+<text x="53.0" y="303.0" fill="#a64227" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >demo.txt   →   docs/demo.txt</text>
 </svg>

@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="TreeDeltaBrief · Review release file-inventory changes before pushing." width="100%">
-
-**Recover likely link targets after a file moves in a release tree.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="TreeDeltaBrief · The file moved. Its link did not." width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/TreeDeltaBrief/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Compare repository tree snapshots to flag broken links, new executables and large files, then inspect likely file moves before a release.**
+
+[Interactive demo](#interactive-demo) · [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 The README points to `demo.txt`, now missing. The same unique blob appears at `docs/demo.txt`. The report suggests a repair while keeping the broken link visible.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python treedeltabrief.py examples/moves.json --json
 ```
 
 [Input](examples/moves.json) → [Full report](examples/moves.report.json) · `REVIEW` · exit `1`.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Reported `summary`
 
@@ -37,13 +40,25 @@ Reported `summary`
 }
 ```
 
+</details>
+
+<img src="assets/concept.svg" alt="The same unique blob appears at docs/demo.txt. The README link to demo.txt remains broken until a maintainer updates it." width="100%">
+
+> Check the suggested path against the intended destination. Matching blob IDs provide a move candidate and never rewrite the link.
+
 ## How to evaluate a possible move
 
 Set `detect_moves: true` to match a removed regular file to an added one with identical Git object ID, size and mode. The signature must occur exactly once in each complete inventory. Duplicate copies, mode changes, edits and symlinks produce no match. A candidate does not change the added or removed counts.
 
 `details.link_suggestions` includes a broken link only when both proposed endpoints exist in the new tree. Paths are repository-relative. Confirm the destination in context, update the actual source and rerun the link export. The tool never edits files or establishes rename history.
 
-Open the [interactive demo](demo/index.html) locally and select **Moves** to edit and rerun this case.
+## Interactive demo
+
+Open [demo/index.html](demo/index.html) locally. The **Moves** example loads first.
+
+Turn off **Detect moves**. The broken link remains, but its suggested repair disappears. Turn detection back on to inspect the proposed path.
+
+<img src="assets/browser.png" alt="Review tree changes and follow suggested link repairs." width="100%">
 
 ## Why TreeDeltaBrief?
 
@@ -51,11 +66,13 @@ Open the [interactive demo](demo/index.html) locally and select **Moves** to edi
 - A large blob enters the tree.
 - A link loses its target.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · new_executables" width="100%">
+## How it works
+
+Compare before/after file inventories; classify added/removed/changed assets, newly executable paths, large newly changed files and local README links that target absent files.
 
 ## Quick start
 
-Open [demo/index.html](demo/index.html) locally in your browser. Select either fixture or edit the input.
+You can also open [demo/index.html](demo/index.html), choose any of the three examples or edit the JSON, then select **Analyze**.
 
 Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
@@ -71,11 +88,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 treedeltabrief examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="TreeDeltaBrief terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Compare before/after file inventories; classify added/removed/changed assets, newly executable paths, large newly changed files and local README links that target absent files.
+<img src="assets/demo.svg" alt="TreeDeltaBrief terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -182,6 +195,8 @@ Use a local Git repository with at least two commits so HEAD and its first paren
 The local inventory exporter uses [git ls-tree](https://git-scm.com/docs/git-ls-tree.html). It adds release-specific hints rather than replacing Git diff.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

@@ -1,37 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>TreeDeltaBrief · An executable appears in a release.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">An executable appears in a release.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">new_executables</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">large_files</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">broken_links</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">new_executables</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">large_files</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">broken_links</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">The file moved. Its link did not.</title>
+<desc id="desc">The same unique blob appears at docs/demo.txt. The README link to demo.txt remains broken until a maintainer updates it.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#f8f2e8" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#26382b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >Trace the missing target to a possible move</text>
+<text x="1156.0" y="54.0" fill="#586558" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >moves.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#cccbc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="48.00" y="190.00" width="285.00" height="80.00" rx="9" fill="#26382b" stroke="none" stroke-width="1" />
+<text x="190.5" y="238.8" fill="#f8f2e8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="26.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >README.md</text>
+<path d="M335 230 H434 Q455 230 455 208 V168 Q455 149 477 149 H648" fill="none" stroke="#a64227" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<path d="M455 225 V290 Q455 311 478 311 H648" fill="none" stroke="#176247" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(613 123) rotate(0) scale(1)">
+<path d="M-7 -7 L7 7 M-7 7 L7 -7" fill="none" stroke="#a64227" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="666.00" y="115.00" width="309.00" height="68.00" rx="9" fill="#eeddd1" stroke="none" stroke-width="1" />
+<text x="820.5" y="157.2" fill="#a64227" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >demo.txt</text>
+<text x="1005.0" y="156.0" fill="#a64227" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >Broken</text>
+<g transform="translate(613 285) rotate(0) scale(1)">
+<path d="M-9 0 L-2 7 L10 -8" fill="none" stroke="#176247" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="666.00" y="277.00" width="309.00" height="68.00" rx="9" fill="#dde1d5" stroke="none" stroke-width="1" />
+<text x="820.5" y="319.2" fill="#176247" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >docs/demo.txt</text>
+<text x="1005.0" y="318.0" fill="#176247" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >Suggested</text>
+<path d="M824.00 191.00 L824.00 267.00" fill="none" stroke="#26382b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M824 267 l-5.4 -10.0 l10.8 -0.0 Z" fill="#26382b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="842.0" y="235.0" fill="#26382b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="540" text-anchor="start" letter-spacing="0" xml:space="preserve" >same blob</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#26382b" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#f8f2e8" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Review the new path before editing the README</text>
+<text x="1154.0" y="413.0" fill="#f8f2e8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >possible_moves   1</text>
 </svg>

@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="TreeDeltaBrief · 从实际 Git 树导出清单，定位新增可执行文件、大文件、链接和文件变化" width="100%">
-
-**发布目录调整后，找回可能的新链接目标。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="TreeDeltaBrief · 文件已移动，链接还在原地" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/TreeDeltaBrief/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**比较仓库文件树快照，定位失效链接、新增可执行文件和大文件，发布前复核可能的文件移动。**
+
+[交互演示](#交互演示) · [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 README 指向的 `demo.txt` 已经消失。同一份唯一内容出现在 `docs/demo.txt`，报告给出新位置建议，同时保留断链提示。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python treedeltabrief.py examples/moves.json --json
 ```
 
 [输入](examples/moves.json) → [完整报告](examples/moves.report.json)，`REVIEW`，退出码 `1`。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 报告中的 `summary`
 
@@ -37,13 +40,25 @@ python treedeltabrief.py examples/moves.json --json
 }
 ```
 
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="相同的唯一文件对象出现在 docs/demo.txt。README 仍指向已经失效的 demo.txt，等待维护者更新。" width="100%">
+
+> 核对建议路径是否指向预期文件。相同的对象 ID 只提供移动线索，工具不会改写链接。
+
 ## 怎样判断候选移动
 
 设置 `detect_moves: true` 后，仅当已删除的普通文件与新增文件的 Git 对象 ID、大小和模式一致，且这一组合在前后完整清单中各出现一次时，才列为候选。重复副本、模式改变、内容修改和符号链接不匹配。候选移动不改变新增和删除计数。
 
 只有建议的源文件及目标文件都存在于新版目录中时，断链才会出现在 `details.link_suggestions`。路径均相对于仓库根目录。核对目标后需修改实际源文件并重新导出链接。工具不改写文件，也无法据此确认历史上的重命名操作。
 
-在本地打开[交互示例](demo/index.html)，选择 **Moves** 即可修改输入并重算。
+## 交互演示
+
+在本地打开 [demo/index.html](demo/index.html)，点击右上角的 **简体中文**。页面默认载入 **文件移动** 样例。
+
+关闭 **检测移动** 后，失效链接仍会报告，修复建议会消失。重新开启即可核对建议路径。
+
+<img src="assets/browser.png" alt="核对文件树变化，追踪候选路径与失效链接。" width="100%">
 
 ## 为什么用 TreeDeltaBrief
 
@@ -51,11 +66,13 @@ python treedeltabrief.py examples/moves.json --json
 - 大文件混入提交。
 - 链接目标丢失。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · new_executables" width="100%">
+## 工作原理
+
+比较两份文件清单，区分新增、删除与修改。检查新增可执行权限、超出大小限制的新增或修改文件，以及目标缺失的本地链接。
 
 ## 快速开始
 
-下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+也可以打开 [demo/index.html](demo/index.html)，切换到中文后任选三组样例之一，或编辑 JSON 并点击 **重新分析**。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
@@ -71,11 +88,7 @@ treedeltabrief examples/clean.json --json
 treedeltabrief examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="TreeDeltaBrief 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-比较两份文件清单，区分新增、删除与修改。检查新增可执行权限、超出大小限制的新增或修改文件，以及目标缺失的本地链接。
+<img src="assets/demo.zh-CN.svg" alt="TreeDeltaBrief 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -183,6 +196,8 @@ print(analyze({"before": before, "after": after, "links": [], "max_bytes": 10_00
 本地清单导出器调用 [git ls-tree](https://git-scm.com/docs/git-ls-tree.html) 读取提交中的文件条目。TreeDeltaBrief 补充发布前的检查提示，具体内容差异仍可用 `git diff` 查看。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
